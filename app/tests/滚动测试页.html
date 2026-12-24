@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流光长截图 · 滚动测试页</title>
+<style>
+* {box-sizing:border-box}
+body{background:#f6f5ff;color:#29263e;font-family:"Microsoft YaHei UI",sans-serif;margin:0}
+main{width:min(94%,830px);margin:auto;padding:40px 18px 36px}
+h1{font-size:36px;letter-spacing:-1px;line-height:1.3;margin:16px 0 14px}
+strong{letter-spacing:2px;color:#0072da}
+p{color:#625c7d;line-height:1.8;margin:0}
+article{position:relative;margin:23px 0;color:#2b2844;background:white;padding:32px 34px 36px;border-radius:26px;overflow:hidden;
+box-shadow:0 4px 22px #42238e08;border:1px solid #ebe9f8}
+i{display:block;font-size:48px;line-height:1.1;font-weight:bold;font-style:normal;color:var(--tone)}
+h2{line-height:1.5;font-size:23px;margin:14px 0 7px}
+svg{width:100%;height:74px;display:block;margin:12px 0 2px}
+footer{font-size:19px;font-weight:700;text-align:center;color:white;background:#006ed6;padding:25px;border-radius:18px}
+</style>
+<main>
+<strong>GlassShot  /  检查起点</strong>
+<h1>从 01 一直滚到 12</h1>
+<p>滚到 06 附近，点击“双向”并框选正文。截图结束后，检查编号是否齐全，彩色曲线有没有断开。</p>
+<section></section>
+<footer>✓ 已到达终点　·　共 12 段</footer>
+</main>
+<script>
+const words=[
+['晨光','太阳刚刚露头，路边的面包店已经打开了门。'],
+['花市','橙色的花束包着浅绿色的纸，微风里有一点薄荷香。'],
+['石桥','走过十九级石阶，桥下停着一艘小小的船。'],
+['雨声','躲进树下，看屋檐上的雨滴一颗接一颗地落下。'],
+['车站','一班蓝色的电车从远处拐过来，叮当一声。'],
+['山风','绕过松林，在半山腰看见远处的镇子。'],
+['野餐','铺开格子桌布，分一半三明治，再倒一杯气泡水。'],
+['白塔','沿着湖边的小路往前，白塔在水面上轻轻晃动。'],
+['落日','晚霞把窗户染成了橘红色，猫咪躺在窗边。'],
+['灯火','沿街的灯一盏盏亮起来，天边还挂着一小片云。'],
+['星空','抬头看久了，才发现树林上面还有一颗很亮的星。'],
+['归途','最后一班车驶过桥面，车窗里照见了熟悉的街道。']
+]
+const colors=['#8463ef','#ef9563','#2eae9b','#5e95dd','#ce75a4']
+words.forEach(([title,subtitle],i)=>{
+ const tone=colors[i%5]
+ const pts=Array.from({length:18},(_,j)=>[(j*40),Math.round(37+23*Math.sin(0.75*j+i*.93)+7*Math.cos(i*j*.15))].join(',')).join(' ')
+ document.querySelector('section').insertAdjacentHTML('beforeend',
+ `<article style="--tone:${tone}"><i>${String(i+1).padStart(2,'0')}</i><h2>${title}</h2><p>${subtitle}</p>
+ <svg viewBox="0 0 680 74" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${tone}" stroke-width="5" stroke-linejoin="round"/></svg></article>`)
+})
+</script>
+</html>
